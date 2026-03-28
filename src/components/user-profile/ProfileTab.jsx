@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Camera, Calendar, Loader2, Lock } from "lucide-react";
+import { Camera, Calendar, Loader2, Lock, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { changeName } from "../../api/user/changeName";
 import { uploadAvatar } from "../../api/user/updateAvatar";
+import { removeAvatar } from "../../api/user/removeAvatar";
 import { toast } from "react-hot-toast";
 import { getUser } from "../../api/user/getUser";
 import CustomLoader from "../common/CustomLoader";
@@ -12,18 +13,19 @@ import GenericError from "../common/GenericError";
 export default function ProfileTab({ formatDate }) {
   const { t } = useTranslation();
   const fileInputRef = useRef(null);
+  const navigate = useNavigate();
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isAvatarLoading, setIsAvatarLoading] = useState(false);
   const [isFetching, setIsFetching] = useState(true);
   const [isError, setIsError] = useState(false);
 
-  const navigate = useNavigate();
   const [userData, setUserData] = useState({
     firstName: "",
     lastName: "",
     email: "",
     avatar: "",
-    createdAt: ""
+    createdAt: "",
   });
 
   const handleInputChange = (e) => {
@@ -31,15 +33,15 @@ export default function ProfileTab({ formatDate }) {
     setUserData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleAvatarClick = () => fileInputRef.current?.click();
+  const handleAvatarClick = () => {
+    if (!isAvatarLoading) fileInputRef.current?.click();
+  };
 
   const handleFileChange = async (e) => {
     const file = e.target.files[0];
-    // if (file) {
-    //   const imageUrl = URL.createObjectURL(file);
-    //   setUserData((prev) => ({ ...prev, avatar: imageUrl }));
-    // }
+    if (!file) return;
 
+    setIsAvatarLoading(true);
     const formData = new FormData();
     formData.append("avatar", file);
 
@@ -51,15 +53,31 @@ export default function ProfileTab({ formatDate }) {
     } else {
       toast.error(message);
     }
+
+    setIsAvatarLoading(false);
+    e.target.value = null;
+  };
+
+  const handleAvatarDelete = async () => {
+    setIsAvatarLoading(true);
+    const { success, message } = await removeAvatar();
+
+    if (success) {
+      toast.success(message);
+      setUserData((prev) => ({ ...prev, avatar: null }));
+    } else {
+      toast.error(message);
+    }
+    setIsAvatarLoading(false);
   };
 
   const handleProfileUpdate = async (e) => {
     e.preventDefault();
-    
+
     const payload = {
       firstName: userData.firstName,
-      lastName: userData.lastName
-    }
+      lastName: userData.lastName,
+    };
 
     setIsLoading(true);
     const { success, message } = await changeName(payload);
@@ -85,23 +103,18 @@ export default function ProfileTab({ formatDate }) {
           lastName: user.lastName,
           email: user.email,
           avatar: user.avatar,
-          createdAt: user.createdAt
+          createdAt: user.createdAt,
         });
       } else {
         setIsError(true);
       }
-    }
+    };
 
     fetchUser();
-  }, [userData.avatar]);
+  }, []);
 
-  if (isFetching) {
-    return <CustomLoader />;
-  }
-
-  if (isError) {
-    return <GenericError />;
-  }
+  if (isFetching) return <CustomLoader />;
+  if (isError) return <GenericError />;
 
   return (
     <div className="space-y-6">
@@ -113,15 +126,15 @@ export default function ProfileTab({ formatDate }) {
           <form onSubmit={handleProfileUpdate}>
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8 pb-8 border-b border-gray-100">
               <div
-                className="relative group cursor-pointer shrink-0"
+                className={`relative group shrink-0 ${isAvatarLoading ? "cursor-not-allowed" : "cursor-pointer"}`}
                 onClick={handleAvatarClick}
               >
-                <div className="w-24 h-24 rounded-full bg-orange-100 border-4 border-white shadow-md flex items-center justify-center overflow-hidden">
+                <div className="w-24 h-24 rounded-full bg-orange-100 border-4 border-white shadow-md flex items-center justify-center overflow-hidden relative">
                   {userData.avatar ? (
                     <img
                       src={userData.avatar}
                       alt="Avatar"
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full object-cover transition-opacity ${isAvatarLoading ? "opacity-50" : ""}`}
                     />
                   ) : (
                     <span className="text-3xl font-bold text-orange-600">
@@ -129,16 +142,24 @@ export default function ProfileTab({ formatDate }) {
                       {userData.lastName?.charAt(0)}
                     </span>
                   )}
+                  {isAvatarLoading && (
+                    <div className="absolute inset-0 bg-white/50 flex items-center justify-center z-10">
+                      <Loader2 className="w-6 h-6 text-orange-600 animate-spin" />
+                    </div>
+                  )}
                 </div>
-                <div className="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                  <Camera className="w-6 h-6 text-white" />
-                </div>
+                {!isAvatarLoading && (
+                  <div className="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                    <Camera className="w-6 h-6 text-white" />
+                  </div>
+                )}
                 <input
                   type="file"
                   ref={fileInputRef}
                   onChange={handleFileChange}
                   className="hidden"
                   accept="image/*"
+                  disabled={isAvatarLoading}
                 />
               </div>
               <div className="text-center sm:text-start flex-1 mt-2">
@@ -151,6 +172,17 @@ export default function ProfileTab({ formatDate }) {
                     {t("profile.memberSince")} {formatDate(userData.createdAt)}
                   </span>
                 </div>
+                {userData.avatar && (
+                  <button
+                    type="button"
+                    onClick={handleAvatarDelete}
+                    disabled={isAvatarLoading}
+                    className="mt-3 flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 text-sm text-red-600 bg-red-50 hover:bg-red-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    <span>{t("profile.removePhoto", "Remove Photo")}</span>
+                  </button>
+                )}
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">

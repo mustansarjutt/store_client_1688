@@ -3,7 +3,7 @@ import i18n from "../../i18n";
 
 export const getUser = async () => {
   try {
-    const { data } = await api.get("user/me", {
+    const { data } = await api.get("/user", {
       withCredentials: true
     });
 

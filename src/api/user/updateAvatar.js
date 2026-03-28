@@ -14,12 +14,12 @@ export const uploadAvatar = async (payload) => {
       success: true,
       message: data?.message || i18n.t("errors.DEFAULT_SUCCESS"),
       data
-    }
+    };
   } catch (err) {
     return {
       success: false,
       message: err?.response?.data?.message || i18n.t("errors.DEFAULT_ERROR"),
       data: null
-    }
+    };
   }
 }
