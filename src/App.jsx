@@ -18,13 +18,10 @@ function App() {
 
   useEffect(() => {
     const performVerification = async () => {
-      const { success, data, token } = await verifyToken();
+      const { success, data } = await verifyToken();
 
       if (success) {
-        dispatch(setCredentials({
-          user: data?.user,
-          token
-        }));
+        dispatch(setCredentials(data?.user));
       } else {
         dispatch(logout());
       }

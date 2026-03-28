@@ -3,7 +3,9 @@ import i18n from '../../i18n';
 
 export const signIn = async (credentials) => {
   try {
-    const { data } = await api.post("/auth/sign-in", credentials);
+    const { data } = await api.post("/auth/sign-in", credentials, {
+      withCredentials: true
+    });
 
     return {
       success: true,

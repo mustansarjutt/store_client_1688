@@ -1,34 +1,19 @@
 import api from "../api";
 
-export const verifyToken = async () => {
-  const token = localStorage.getItem("token");
-
-  if (!token) {
-    return {
-      success: false,
-      data: null,
-      token: null
-    };
-  } 
-
+export const verifyToken = async () => { 
   try {
     const { data } = await api.get("/auth/verify", {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
+      withCredentials: true
     });
-
 
     return {
       success: true,
-      data,
-      token
+      data
     };
   } catch (err) {
     return {
       success: false,
-      data: null,
-      token: null
+      data: null
     }
   }
 }

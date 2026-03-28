@@ -138,7 +138,6 @@
     "securityHint": "حافظ على أمان حسابك عن طريق تحديث كلمة المرور بانتظام.",
     "changePassword": "تغيير كلمة المرور",
     "logout": "تسجيل الخروج",
-    "logoutSuccess": "تم تسجيل الخروج بنجاح",
     "orderHistory": "سجل الطلبات",
     "statusDelivered": "تم التوصيل",
     "statusProcessing": "قيد التجهيز",

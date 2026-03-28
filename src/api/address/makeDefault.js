@@ -2,20 +2,9 @@ import api from "../api";
 import i18n from "../../i18n";
 
 export const makeDefault = async (id) => {
-  const token = localStorage.getItem("token");
-
-  if (!token) {
-    return {
-      success: false,
-      message: i18n.t('errors.DEFAULT_ERROR')
-    };
-  }
-
   try {
     const { data } = await api.patch(`/address/${id}/default`, {}, {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
+      withCredentials: true
     });
 
     return {

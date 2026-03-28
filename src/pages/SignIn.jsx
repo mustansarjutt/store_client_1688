@@ -39,10 +39,7 @@ export default function SignIn() {
     if (success) {
       toast.success(message);
       dispatch(
-        setCredential({
-          user: data?.user,
-          token: data?.access_token,
-        }),
+        setCredential(data?.user),
       );
       navigate("/");
     } else {

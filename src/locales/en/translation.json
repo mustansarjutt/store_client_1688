@@ -139,7 +139,6 @@
     "securityHint": "Keep your account secure by updating your password regularly.",
     "changePassword": "Change Password",
     "logout": "Log Out",
-    "logoutSuccess": "Logged out successfully",
     "orderHistory": "Order History",
     "statusDelivered": "Delivered",
     "statusProcessing": "Processing",

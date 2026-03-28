@@ -9,6 +9,7 @@ import AddressesTab from "../components/user-profile/AddressTab";
 import { logout } from "../features/auth/authSlice";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { logoutUser } from "../api/auth/logout";
 
 export default function UserProfile() {
   const { t, i18n } = useTranslation();
@@ -24,10 +25,16 @@ export default function UserProfile() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    dispatch(logout());
-    toast.success(t('profile.logoutSuccess'));
-    navigate("/sign-in");
+  const handleLogout = async () => {
+    const { success, message } = await logoutUser();
+
+    if (success) {
+      toast.success(message);
+      dispatch(logout());
+      navigate("/sign-in");
+    } else {
+      toast.error(message);
+    }
   };
 
   return (
