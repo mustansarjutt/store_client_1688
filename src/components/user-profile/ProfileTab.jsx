@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Camera, Calendar, Loader2, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { changeName } from "../../api/auth/changeName";
+import { changeName } from "../../api/user/changeName";
+import { uploadAvatar } from "../../api/user/updateAvatar";
 import { toast } from "react-hot-toast";
 import { getUser } from "../../api/user/getUser";
 import CustomLoader from "../common/CustomLoader";
@@ -32,11 +33,23 @@ export default function ProfileTab({ formatDate }) {
 
   const handleAvatarClick = () => fileInputRef.current?.click();
 
-  const handleFileChange = (e) => {
+  const handleFileChange = async (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setUserData((prev) => ({ ...prev, avatar: imageUrl }));
+    // if (file) {
+    //   const imageUrl = URL.createObjectURL(file);
+    //   setUserData((prev) => ({ ...prev, avatar: imageUrl }));
+    // }
+
+    const formData = new FormData();
+    formData.append("avatar", file);
+
+    const { success, message, data } = await uploadAvatar(formData);
+
+    if (success) {
+      toast.success(message);
+      setUserData((prev) => ({ ...prev, avatar: data.avatar_url }));
+    } else {
+      toast.error(message);
     }
   };
 
@@ -80,7 +93,7 @@ export default function ProfileTab({ formatDate }) {
     }
 
     fetchUser();
-  }, []);
+  }, [userData.avatar]);
 
   if (isFetching) {
     return <CustomLoader />;
