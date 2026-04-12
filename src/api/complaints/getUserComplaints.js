@@ -1,10 +1,13 @@
 import api from "../api";
 import i18n from "../../i18n";
 
-export const getUserComplaints = async () => {
+export const getUserComplaints = async (page) => {
   try {
     const { data } =  await api.get("/complaint", {
-      withCredentials: true
+      withCredentials: true,
+      params: {
+        page
+      }
     });
 
     return {

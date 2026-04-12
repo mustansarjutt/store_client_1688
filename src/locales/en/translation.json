@@ -11,7 +11,9 @@
     "categories": "All Categories",
     "deals": "Today's Deals",
     "newArrivals": "New Arrivals",
-    "bestsellers": "Bestsellers"
+    "bestsellers": "Bestsellers",
+    "orderComplaint": "Order Complaint",
+    "contactUs": "Contact Us"
   },
   "signin": {
     "title": "Sign in to your account",
@@ -266,5 +268,59 @@
     "shippingCalculatedNext": "Calculated at next step",
     "missingDetailsTitle": "Missing Checkout Details",
     "missingDetailsDesc": "Please complete your contact and shipping details before proceeding to payment."
+  },
+  "contact": {
+    "pageTitle": "Contact Us",
+    "pageSubtitle": "Have a question or need assistance with your order? Our support team is here to help.",
+    "infoTitle": "Get in Touch",
+    "addressLine1": "123 Commerce Boulevard",
+    "addressLine2": "Suite 400, Tech District, 54321",
+    "phone": "+1 (800) 123-4567",
+    "supportEmail": "support@yourecomstore.com",
+    "sourcingTitle": "Wholesale & Sourcing",
+    "sourcingDesc": "Looking to buy in bulk or inquire about direct overseas sourcing integrations? Mention 'Wholesale' in your message subject for priority B2B routing.",
+    "hoursTitle": "Business Hours",
+    "hoursWeekdays": "Monday - Friday: 9:00 AM - 6:00 PM",
+    "hoursWeekend": "Saturday - Sunday: Closed",
+    "formHeader": "Send us a Message",
+    "titleLabel": "Subject / Title",
+    "titlePlaceholder": "What is this regarding?",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "descLabel": "Description",
+    "descPlaceholder": "Please provide details about your inquiry...",
+    "submitBtn": "Send Message"
+  },
+  "noComplaints": {
+    "title": "No Complaints Yet",
+    "subtitle": "You haven't submitted any complaints. If you ever need assistance, we're here to help!"
+  },
+  "complaintsPage": {
+    "title": "My Complaints",
+    "subtitle": "View and manage your complaints about orders or products.",
+    "newComplaintBtn": "New Complaint",
+    "orderId": "Order ID:",
+    "adminReply": "Admin Reply",
+    "SOLVED": "Solved",
+    "PENDING": "Pending",
+    "pageText": "Page {{current}} of {{total}}",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "addComplaint": {
+    "modalTitle": "Add Complaint",
+    "close": "Close",
+    "orderIdLabel": "Order ID",
+    "optional": "Optional",
+    "orderIdPlaceholder": "Enter order ID",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Enter complaint title",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Enter your email address",
+    "descLabel": "Complaint Description",
+    "descPlaceholder": "Describe your complaint in detail",
+    "cancelBtn": "Cancel",
+    "submitBtn": "Submit Complaint",
+    "savingBtn": "Saving..."
   }
 }

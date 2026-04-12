@@ -44,10 +44,17 @@ export default function Header() {
             </Link>
             <div className="w-px h-3 bg-zinc-300 hidden sm:block"></div>
             <Link
-              to="/help-center"
+              to="/contact"
               className="hover:text-orange-600 transition-colors"
             >
-              {t("header.helpCenter")}
+              {t("header.contactUs")}
+            </Link>
+            <div className="w-px h-3 bg-zinc-300 hidden sm:block"></div>
+            <Link
+              to="/complaint"
+              className="hover:text-orange-600 transition-colors"
+            >
+              {t("header.orderComplaint")}
             </Link>
             <div className="w-px h-3 bg-zinc-300 hidden sm:block"></div>
             <LanguageSwitcher />

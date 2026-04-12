@@ -32,10 +32,6 @@ const router = createBrowserRouter([
         element: <Home />
       },
       {
-        path: '/contact',
-        element: <Contact />
-      },
-      {
         path: '/sign-in',
         element: <SignIn />
       },
@@ -98,6 +94,14 @@ const router = createBrowserRouter([
         element: (
           <AuthGuard>
             <Checkout />
+          </AuthGuard>
+        )
+      },
+      {
+        path: '/contact',
+        element: (
+          <AuthGuard>
+            <Contact />
           </AuthGuard>
         )
       }

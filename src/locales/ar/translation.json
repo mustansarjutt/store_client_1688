@@ -11,7 +11,9 @@
     "categories": "جميع الفئات",
     "deals": "عروض اليوم",
     "newArrivals": "وصل حديثاً",
-    "bestsellers": "الأكثر مبيعاً"
+    "bestsellers": "الأكثر مبيعاً",
+    "orderComplaint": "شكوى الطلب",
+    "contactUs": "اتصل بنا"
   },
   "signin": {
     "title": "تسجيل الدخول إلى حسابك",
@@ -266,5 +268,59 @@
     "shippingCalculatedNext": "سيتم حسابه في الخطوة التالية",
     "missingDetailsTitle": "بيانات الدفع غير مكتملة",
     "missingDetailsDesc": "يرجى إكمال معلومات الاتصال وعنوان الشحن قبل المتابعة إلى الدفع."
+  },
+  "contact": {
+    "pageTitle": "اتصل بنا",
+    "pageSubtitle": "هل لديك سؤال أو تحتاج إلى مساعدة في طلبك؟ فريق الدعم لدينا هنا للمساعدة.",
+    "infoTitle": "معلومات التواصل",
+    "addressLine1": "١٢٣ شارع التجارة",
+    "addressLine2": "جناح ٤٠٠، منطقة التكنولوجيا، ٥٤٣٢١",
+    "phone": "+1 (800) 123-4567",
+    "supportEmail": "support@yourecomstore.com",
+    "sourcingTitle": "الاستيراد وطلبات الجملة",
+    "sourcingDesc": "هل تبحث عن الشراء بكميات كبيرة أو الاستفسار عن التوريد المباشر من الخارج؟ اذكر 'جملة' في موضوع رسالتك لتوجيهها لقسم الأعمال (B2B).",
+    "hoursTitle": "ساعات العمل",
+    "hoursWeekdays": "الإثنين - الجمعة: ٩:٠٠ صباحاً - ٦:٠٠ مساءً",
+    "hoursWeekend": "السبت - الأحد: مغلق",
+    "formHeader": "أرسل لنا رسالة",
+    "titleLabel": "الموضوع / العنوان",
+    "titlePlaceholder": "بخصوص ماذا تستفسر؟",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "you@example.com",
+    "descLabel": "الوصف",
+    "descPlaceholder": "يرجى تقديم تفاصيل حول استفسارك...",
+    "submitBtn": "إرسال الرسالة"
+  },
+  "noComplaints": {
+    "title": "لا توجد شكاوى حتى الآن",
+    "subtitle": "لم تقم بتقديم أي شكاوى. إذا كنت بحاجة إلى أي مساعدة، نحن هنا لخدمتك!"
+  },
+  "complaintsPage": {
+    "title": "شكاواي",
+    "subtitle": "عرض وإدارة الشكاوى المتعلقة بالطلبات أو المنتجات.",
+    "newComplaintBtn": "تقديم شكوى جديدة",
+    "orderId": "رقم الطلب:",
+    "adminReply": "رد الإدارة",
+    "SOLVED": "تم الحل",
+    "PENDING": "قيد الانتظار",
+    "pageText": "الصفحة {{current}} من {{total}}",
+    "prev": "السابق",
+    "next": "التالي"
+  },
+  "addComplaint": {
+    "modalTitle": "إضافة شكوى",
+    "close": "إغلاق",
+    "orderIdLabel": "رقم الطلب",
+    "optional": "اختياري",
+    "orderIdPlaceholder": "أدخل رقم الطلب",
+    "titleLabel": "العنوان",
+    "titlePlaceholder": "أدخل عنوان الشكوى",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "أدخل بريدك الإلكتروني",
+    "descLabel": "وصف الشكوى",
+    "descPlaceholder": "اكتب تفاصيل الشكوى",
+    "cancelBtn": "إلغاء",
+    "submitBtn": "إرسال الشكوى",
+    "savingBtn": "جارٍ الحفظ..."
   }
 }
