@@ -83,6 +83,7 @@
   "errors": {
     "NETWORK_ERROR": "حدث خطأ في الاتصال بالخادم.",
     "DEFAULT_SUCCESS": "تمت العملية بنجاح.",
+    "DEFAULT_ERROR": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
     "title": "حدث خطأ ما",
     "description": "واجهنا خطأ غير متوقع أثناء محاولة تحميل هذه المعلومات. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
     "retryButton": "تحديث الصفحة"
@@ -201,5 +202,69 @@
     "enterCity": "أدخل المدينة",
     "postalCode": "الرمز البريدي",
     "setAsDefault": "تعيين كعنوان افتراضي"
+  },
+  "productDetail": {
+    "outOfStock": "غير متوفر",
+    "variant": "اختر النوع",
+    "quantity": "الكمية",
+    "addToCart": "أضف إلى السلة",
+    "orderNow": "اطلب الآن",
+    "addToWishlist": "أضف إلى المفضلة",
+    "description": "الوصف",
+    "inStock": "متوفر",
+    "startingAt": "يبدأ من"
+  },
+  "productFilter": {
+    "filters": "الفلاتر",
+    "clearAll": "مسح الكل",
+    "sortBy": "الترتيب حسب",
+    "newest": "الأحدث أولاً",
+    "oldest": "الأقدم أولاً",
+    "categories": "الفئات",
+    "priceRange": "نطاق السعر (جنيه مصري)",
+    "min": "الحد الأدنى",
+    "max": "الحد الأقصى",
+    "apply": "تطبيق السعر"
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "items": "العناصر في سلة التسوق الخاصة بك",
+    "inStock": "متوفر في المخزون",
+    "orderSummary": "ملخص الطلب",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "تقدير تكلفة الشحن",
+    "calculatedAtCheckout": "سيتم حسابه عند إتمام الشراء",
+    "orderTotal": "إجمالي الطلب",
+    "checkout": "إتمام الشراء",
+    "or": "أو",
+    "continueShopping": "متابعة التسوق",
+    "addedToCart": "تمت إضافة المنتج إلى سلة التسوق بنجاح",
+    "emptyTitle": "سلة التسوق فارغة",
+    "emptyDesc": "يبدو أنك لم تضف أي منتجات إلى سلة التسوق بعد."
+  },
+  "checkout": {
+    "contactShipping": "معلومات الاتصال والشحن",
+    "contactDesc": "يرجى إدخال معلومات الاتصال الخاصة بك واختيار عنوان الشحن لهذا الطلب.",
+    "contactNumber": "رقم الهاتف",
+    "shippingAddress": "عنوان الشحن",
+    "addNewAddress": "إضافة عنوان جديد",
+    "selectAddressOpt": "-- اختر عنواناً --",
+    "noAddressFound": "لا توجد عناوين محفوظة.",
+    "nextStep": "المتابعة إلى الخطوة التالية",
+    "summaryTitle": "ملخص الطلب",
+    "summaryDesc": "يرجى مراجعة بياناتك وملخص الطلب قبل المتابعة إلى الدفع.",
+    "deliveryInfo": "معلومات التوصيل",
+    "contactDetailSum": "معلومات الاتصال",
+    "orderItems": "عناصر الطلب",
+    "qty": "الكمية:",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "total": "الإجمالي",
+    "paymentProcessing": "جارٍ المعالجة..",
+    "processToPayment": "المتابعة إلى الدفع",
+    "completeContactFirst": "يرجى إكمال معلومات الاتصال والشحن أولاً.",
+    "shippingCalculatedNext": "سيتم حسابه في الخطوة التالية",
+    "missingDetailsTitle": "بيانات الدفع غير مكتملة",
+    "missingDetailsDesc": "يرجى إكمال معلومات الاتصال وعنوان الشحن قبل المتابعة إلى الدفع."
   }
 }

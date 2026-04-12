@@ -15,6 +15,10 @@ import ResetPassword from './pages/ResetPassword.jsx'
 import UserProfile from './pages/UserProfile.jsx'
 import ChangePassword from './pages/ChangePassword.jsx'
 import AuthGuard from './components/common/AuthGuard.jsx'
+import ProductDetail from './pages/ProductDetail.jsx'
+import Cart from './pages/Cart.jsx'
+import Checkout from './pages/Checkout.jsx'
+import Complaints from './pages/Complaints.jsx'
 import './i18n.js';
 
 const router = createBrowserRouter([
@@ -51,6 +55,10 @@ const router = createBrowserRouter([
         path: '/reset-password',
         element: <ResetPassword />
       },
+      {
+        path: '/product/:slug',
+        element: <ProductDetail />
+      },
       
       // protected routes
       {
@@ -66,6 +74,30 @@ const router = createBrowserRouter([
         element: (
           <AuthGuard>
             <ChangePassword />
+          </AuthGuard>
+        )
+      },
+      {
+        path: '/complaint',
+        element: (
+          <AuthGuard>
+            <Complaints />
+          </AuthGuard>
+        )
+      },
+      {
+        path: '/cart',
+        element: (
+          <AuthGuard>
+            <Cart />
+          </AuthGuard>
+        )
+      },
+      {
+        path: '/checkout',
+        element: (
+          <AuthGuard>
+            <Checkout />
           </AuthGuard>
         )
       }

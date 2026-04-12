@@ -13,7 +13,7 @@ function App() {
   const dispatch = useDispatch();
   const location = useLocation();
 
-  const hideLayoutRoutes = ["/sign-in", "/sign-up", "/reset-password", "/otp-verification", "/forgot-password"];
+  const hideLayoutRoutes = ["/sign-in", "/sign-up", "/reset-password", "/otp-verification", "/forgot-password", "/checkout"];
   const shouldHideLayout = hideLayoutRoutes.includes(location.pathname);
 
   useEffect(() => {
