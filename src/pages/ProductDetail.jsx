@@ -1,21 +1,23 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import CustomLoader from "../components/common/CustomLoader";
 import GenericError from "../components/common/GenericError";
 import { getProduct } from "../api/product/getProduct";
-import { useDispatch } from "react-redux";
-import { addToCart } from "../features/cart/cartSlice";
 import { toast } from "react-hot-toast";
-import { Heart } from "lucide-react";
+import { Heart, Loader2 } from "lucide-react";
+import { addToCart } from "../api/cart/addToCart";
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
 
   const [product, setProduct] = useState(null);
   const [isPageLoading, setIsPageLoading] = useState(true);
   const [isError, setIsError] = useState(false);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [isOrderingNow, setIsOrderingNow] = useState(false);
 
   const [selectedVariant, setSelectedVariant] = useState(null);
   const [quantity, setQuantity] = useState(1);
@@ -41,46 +43,64 @@ export default function ProductDetail() {
 
   useEffect(() => {
     if (product) {
-      setSelectedVariant(product.variants?.[0] || null);
+      const defaultVariant = product.variants?.[0] || null;
+      setSelectedVariant(defaultVariant);
       setActiveImage(
         product.images?.find((img) => img.isPrimary)?.url ||
           product.images?.[0]?.url ||
-          ""
+          "https://via.placeholder.com/600",
       );
-      setQuantity(1);
+      setQuantity(defaultVariant?.stock > 0 ? 1 : 0);
     }
   }, [product]);
 
   const handleVariantSelect = (variant) => {
     setSelectedVariant(variant);
-    if (quantity > variant.stock) {
-      setQuantity(variant.stock > 0 ? 1 : 0);
-    } else if (variant.stock > 0 && quantity === 0) {
+    if (variant.stock <= 0) {
+      setQuantity(0);
+    } else if (quantity > variant.stock) {
+      setQuantity(variant.stock);
+    } else if (quantity === 0) {
       setQuantity(1);
     }
   };
 
   const handleQuantity = (type) => {
-    if (type === "decrease" && quantity > 1) setQuantity((prev) => prev - 1);
-    else if (type === "increase" && quantity < selectedVariant?.stock)
+    if (type === "decrease" && quantity > 1) {
+      setQuantity((prev) => prev - 1);
+    } else if (type === "increase" && quantity < selectedVariant?.stock) {
       setQuantity((prev) => prev + 1);
+    }
   };
 
-  const dispatch = useDispatch();
-  const handleAddToCart = () => {
+  const handleAddToCart = async (isRedirecting = false) => {
+    if (!selectedVariant) return;
+
+    const actionSetter = isRedirecting ? setIsOrderingNow : setIsAddingToCart;
+    actionSetter(true);
+
     const productVariant = {
-      id: selectedVariant.id,
+      variantId: selectedVariant.id,
       nameEn: selectedVariant.nameEn,
       nameAr: selectedVariant.nameAr,
       quantity,
       price: selectedVariant.price,
-      image: activeImage
+      image: activeImage,
+    };
+
+    const { success, message } = await addToCart(productVariant);
+
+    actionSetter(false);
+
+    if (success) {
+      toast.success(message);
+      if (isRedirecting) {
+        navigate("/checkout");
+      }
+    } else {
+      toast.error(message);
     }
-
-    dispatch(addToCart(productVariant));
-
-    toast.success(t('cart.addedToCart'));
-  }
+  };
 
   if (isPageLoading) return <CustomLoader />;
   if (isError || !product) return <GenericError />;
@@ -95,43 +115,44 @@ export default function ProductDetail() {
     : product.category?.nameEn;
   const isOutOfStock = selectedVariant ? selectedVariant.stock <= 0 : true;
 
-  const formattedPrice = new Intl.NumberFormat(
-    isArabic ? "ar-EG" : "en-EG",
-    {
-      style: "currency",
-      currency: "EGP",
-      maximumFractionDigits: 2,
-    }
-  ).format(selectedVariant?.price || 0);
+  const formattedPrice = new Intl.NumberFormat(isArabic ? "ar-EG" : "en-EG", {
+    style: "currency",
+    currency: "EGP",
+    maximumFractionDigits: 2,
+  }).format(selectedVariant?.price || 0);
+
+  const isActionDisabled = isOutOfStock || isAddingToCart || isOrderingNow;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 bg-white">
       <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
         <div className="flex flex-col-reverse lg:flex-row gap-4">
           <div className="flex w-full lg:w-24 flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-visible py-2 lg:py-0 scrollbar-hide">
-            {product.images?.map((img) => (
-              <button
-                key={img.id}
-                onClick={() => setActiveImage(img.url)}
-                className={`relative shrink-0 aspect-square w-20 lg:w-full cursor-pointer overflow-hidden rounded-lg border-2 transition-all duration-200 ${
-                  activeImage === img.url
-                    ? "border-gray-900"
-                    : "border-transparent hover:border-gray-300"
-                }`}
-              >
-                <img
-                  src={img.url}
-                  alt={img.altText}
-                  className="h-full w-full object-cover"
-                />
-              </button>
-            ))}
+            {product.images?.length > 0
+              ? product.images.map((img) => (
+                  <button
+                    key={img.id}
+                    onClick={() => setActiveImage(img.url)}
+                    className={`relative shrink-0 aspect-square w-20 lg:w-full cursor-pointer overflow-hidden rounded-lg border-2 transition-all duration-200 ${
+                      activeImage === img.url
+                        ? "border-gray-900 shadow-sm"
+                        : "border-transparent hover:border-gray-300 opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <img
+                      src={img.url}
+                      alt={img.altText || productName}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))
+              : null}
           </div>
-          <div className="relative aspect-4/5 w-full flex-1 overflow-hidden rounded-2xl bg-gray-50">
+          <div className="relative aspect-4/5 w-full flex-1 overflow-hidden rounded-2xl bg-gray-50 border border-gray-100">
             <img
               src={activeImage}
               alt={productName}
-              className="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-105"
+              className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
             />
           </div>
         </div>
@@ -145,9 +166,11 @@ export default function ProductDetail() {
             </h1>
           </div>
           <div className="mb-6 flex items-center gap-4">
-            <p className="text-3xl font-semibold text-gray-900">{formattedPrice}</p>
+            <p className="text-3xl font-semibold text-gray-900">
+              {formattedPrice}
+            </p>
             {isOutOfStock && (
-              <span className="mb-1 rounded-full bg-red-50 px-3 py-1 text-sm font-medium text-red-600">
+              <span className="rounded-full bg-red-50 px-3 py-1 text-sm font-medium text-red-600 border border-red-100">
                 {t("productDetail.outOfStock", "Out of Stock")}
               </span>
             )}
@@ -157,26 +180,33 @@ export default function ProductDetail() {
               <h3 className="text-sm font-medium text-gray-900">
                 {t("productDetail.variant", "Select Variant")}
               </h3>
-              <span className="text-sm text-gray-500">
+              <span
+                className={`text-sm ${selectedVariant?.stock > 0 ? "text-green-600" : "text-red-500"}`}
+              >
                 {selectedVariant?.stock > 0
                   ? `${selectedVariant.stock} ${t("productDetail.inStock", "in stock")}`
                   : t("productDetail.outOfStock", "Out of Stock")}
               </span>
             </div>
             <div className="flex flex-wrap gap-3">
-              {product.variants?.map((variant) => (
-                <button
-                  key={variant.id}
-                  onClick={() => handleVariantSelect(variant)}
-                  className={`rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 ${
-                    selectedVariant?.id === variant.id
-                      ? "border-gray-900 bg-gray-900 text-white shadow-md"
-                      : "border-gray-200 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50"
-                  }`}
-                >
-                  {isArabic ? variant.nameAr : variant.nameEn}
-                </button>
-              ))}
+              {product.variants?.map((variant) => {
+                const isSelected = selectedVariant?.id === variant.id;
+                const isVariantOOS = variant.stock <= 0;
+
+                return (
+                  <button
+                    key={variant.id}
+                    onClick={() => handleVariantSelect(variant)}
+                    className={`rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 ${
+                      isSelected
+                        ? "border-gray-900 bg-gray-900 text-white shadow-md"
+                        : "border-gray-200 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50"
+                    } ${isVariantOOS && !isSelected ? "opacity-50 line-through decoration-gray-400" : ""}`}
+                  >
+                    {isArabic ? variant.nameAr : variant.nameEn}
+                  </button>
+                );
+              })}
             </div>
           </div>
           <div className="mb-6">
@@ -188,18 +218,18 @@ export default function ProductDetail() {
                 type="button"
                 onClick={() => handleQuantity("decrease")}
                 disabled={quantity <= 1 || isOutOfStock}
-                className="flex h-full w-10 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50"
+                className="flex h-full w-10 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <span className="text-xl leading-none">−</span>
               </button>
-              <span className="text-sm font-semibold text-gray-900">
+              <span className="text-sm font-semibold text-gray-900 w-6 text-center">
                 {isOutOfStock ? 0 : quantity}
               </span>
               <button
                 type="button"
                 onClick={() => handleQuantity("increase")}
                 disabled={quantity >= selectedVariant?.stock || isOutOfStock}
-                className="flex h-full w-10 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50"
+                className="flex h-full w-10 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <span className="text-xl leading-none">+</span>
               </button>
@@ -207,17 +237,26 @@ export default function ProductDetail() {
           </div>
           <div className="mb-8 flex flex-col gap-3 sm:flex-row">
             <button
-              disabled={isOutOfStock}
-              className="flex flex-1 items-center justify-center rounded-xl border-2 border-gray-900 bg-white px-6 py-3 text-base font-semibold text-gray-900 transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400"
-              onClick={handleAddToCart}
+              disabled={isActionDisabled}
+              onClick={() => handleAddToCart(false)}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-gray-900 bg-white px-6 py-3 text-base font-semibold text-gray-900 transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 disabled:bg-gray-50"
             >
-              {t("productDetail.addToCart", "Add to Cart")}
+              {isAddingToCart ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                t("productDetail.addToCart", "Add to Cart")
+              )}
             </button>
             <button
-              disabled={isOutOfStock}
-              className="flex flex-1 items-center justify-center rounded-xl bg-gray-900 px-6 py-3 text-base font-semibold text-white shadow-md transition-all hover:bg-gray-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:shadow-none"
+              disabled={isActionDisabled}
+              onClick={() => handleAddToCart(true)}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gray-900 px-6 py-3 text-base font-semibold text-white shadow-md transition-all hover:bg-gray-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:shadow-none"
             >
-              {t("productDetail.orderNow", "Order Now")}
+              {isOrderingNow ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                t("productDetail.orderNow", "Order Now")
+              )}
             </button>
             <button
               className="flex items-center justify-center rounded-xl border-2 border-gray-200 bg-white p-3 text-gray-400 transition-all hover:border-red-100 hover:bg-red-50 hover:text-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
@@ -230,7 +269,7 @@ export default function ProductDetail() {
             <h3 className="mb-4 text-lg font-semibold text-gray-900">
               {t("productDetail.description", "Description")}
             </h3>
-            <div className="prose prose-sm text-gray-600">
+            <div className="prose prose-sm text-gray-600 max-w-none leading-relaxed">
               <p>{productDescription}</p>
             </div>
           </div>

@@ -141,11 +141,6 @@
     "securityHint": "Keep your account secure by updating your password regularly.",
     "changePassword": "Change Password",
     "logout": "Log Out",
-    "orderHistory": "Order History",
-    "statusDelivered": "Delivered",
-    "statusProcessing": "Processing",
-    "noOrders": "No orders yet",
-    "startShoppingPrompt": "Looks like you haven't made your first order yet.",
     "savedAddresses": "Saved Addresses",
     "addNew": "Add New",
     "default": "Default",
@@ -240,7 +235,6 @@
     "checkout": "Proceed to Checkout",
     "or": "or",
     "continueShopping": "Continue Shopping",
-    "addedToCart": "Product added to cart successfully",
     "emptyTitle": "Your cart is empty",
     "emptyDesc": "Looks like you haven't added anything to your cart yet."
   },
@@ -267,7 +261,10 @@
     "completeContactFirst": "Please complete your contact and shipping details first.",
     "shippingCalculatedNext": "Calculated at next step",
     "missingDetailsTitle": "Missing Checkout Details",
-    "missingDetailsDesc": "Please complete your contact and shipping details before proceeding to payment."
+    "missingDetailsDesc": "Please complete your contact and shipping details before proceeding to payment.",
+    "calculatedLater": "Calculated at next step",
+    "taxInclusive": "VAT included where applicable",
+    "securePayment": "You will be redirected to a secure payment gateway."
   },
   "contact": {
     "pageTitle": "Contact Us",
@@ -322,5 +319,22 @@
     "cancelBtn": "Cancel",
     "submitBtn": "Submit Complaint",
     "savingBtn": "Saving..."
+  },
+  "order": {
+    "orderHistory": "Order History",
+    "itemsPurchased": "Items",
+    "moreItems": "more item(s)",
+    "totalAmount": "Total Amount",
+    "pageOf": "Page {{current}} of {{total}}",
+    "prev": "Previous",
+    "next": "Next",
+    "noOrders": "No Orders Yet",
+    "startShoppingPrompt": "Looks like you haven't placed an order yet. Start shopping to fill this space!",
+    "PENDING_PAYMENT": "Pending Payment",
+    "PAID": "Paid",
+    "PROCESSING": "Processing",
+    "SHIPPED": "Shipped",
+    "COMPLETED": "Completed",
+    "CANCELED": "Canceled"
   }
 }

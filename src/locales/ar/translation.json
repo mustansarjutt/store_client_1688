@@ -141,11 +141,6 @@
     "securityHint": "حافظ على أمان حسابك عن طريق تحديث كلمة المرور بانتظام.",
     "changePassword": "تغيير كلمة المرور",
     "logout": "تسجيل الخروج",
-    "orderHistory": "سجل الطلبات",
-    "statusDelivered": "تم التوصيل",
-    "statusProcessing": "قيد التجهيز",
-    "noOrders": "لا توجد طلبات بعد",
-    "startShoppingPrompt": "يبدو أنك لم تقم بأول طلب لك بعد.",
     "savedAddresses": "العناوين المحفوظة",
     "addNew": "إضافة جديد",
     "default": "الافتراضي",
@@ -240,7 +235,6 @@
     "checkout": "إتمام الشراء",
     "or": "أو",
     "continueShopping": "متابعة التسوق",
-    "addedToCart": "تمت إضافة المنتج إلى سلة التسوق بنجاح",
     "emptyTitle": "سلة التسوق فارغة",
     "emptyDesc": "يبدو أنك لم تضف أي منتجات إلى سلة التسوق بعد."
   },
@@ -267,7 +261,10 @@
     "completeContactFirst": "يرجى إكمال معلومات الاتصال والشحن أولاً.",
     "shippingCalculatedNext": "سيتم حسابه في الخطوة التالية",
     "missingDetailsTitle": "بيانات الدفع غير مكتملة",
-    "missingDetailsDesc": "يرجى إكمال معلومات الاتصال وعنوان الشحن قبل المتابعة إلى الدفع."
+    "missingDetailsDesc": "يرجى إكمال معلومات الاتصال وعنوان الشحن قبل المتابعة إلى الدفع.",
+    "calculatedLater": "يتم حسابه في الخطوة التالية",
+    "taxInclusive": "شامل ضريبة القيمة المضافة",
+    "securePayment": "سيتم توجيهك إلى بوابة دفع آمنة."
   },
   "contact": {
     "pageTitle": "اتصل بنا",
@@ -322,5 +319,22 @@
     "cancelBtn": "إلغاء",
     "submitBtn": "إرسال الشكوى",
     "savingBtn": "جارٍ الحفظ..."
+  },
+  "order": {
+    "orderHistory": "سجل الطلبات",
+    "itemsPurchased": "العناصر",
+    "moreItems": "عنصر إضافي",
+    "totalAmount": "المبلغ الإجمالي",
+    "pageOf": "صفحة {{current}} من {{total}}",
+    "prev": "السابق",
+    "next": "التالي",
+    "noOrders": "لا توجد طلبات بعد",
+    "startShoppingPrompt": "يبدو أنك لم تقم بأي طلب حتى الآن. ابدأ التسوق لملء هذه المساحة!",
+    "PENDING_PAYMENT": "في انتظار الدفع",
+    "PAID": "تم الدفع",
+    "PROCESSING": "قيد التجهيز",
+    "SHIPPED": "تم الشحن",
+    "COMPLETED": "مكتمل",
+    "CANCELED": "ملغى"
   }
 }

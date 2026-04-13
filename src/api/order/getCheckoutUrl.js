@@ -11,12 +11,12 @@ export const getCheckoutUrl = async (orderId) => {
       message: data?.message || i18n.t("errors.DEFAULT_SUCCESS"),
       success: true,
       data
-    }
+    };
   } catch(err) {
     return {
       message: err?.response?.data?.message || i18n.t("errors.DEFAULT_ERROR"),
       success: false,
       data: null
-    }
+    };
   }
 }
