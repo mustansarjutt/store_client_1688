@@ -53,6 +53,7 @@ export default function Cart() {
   }, []);
 
   const handleQuantityChange = async (actionFn, variantId) => {
+    // have to handle the slug issue
     setUpdatingId(variantId);
     const { success, message } = await actionFn(variantId);
 
@@ -106,7 +107,7 @@ export default function Cart() {
                         <div>
                           <div className="flex justify-between">
                             <h3 className="text-base font-semibold text-gray-900 hover:text-gray-700 hover:underline">
-                              <Link to={`/product/${item.slug}`}>
+                              <Link to={`/product/${item?.slug}`}>
                                 {isArabic ? item.nameAr : item.nameEn}
                               </Link>
                             </h3>
@@ -120,7 +121,7 @@ export default function Cart() {
                             <button
                               type="button"
                               disabled={isUpdating || item.quantity <= 1}
-                              onClick={() => handleQuantityChange(decreaseItem, item.id)}
+                              onClick={() => handleQuantityChange(decreaseItem, item.variantId)}
                               className="flex h-full w-8 items-center justify-center rounded text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-30 disabled:cursor-not-allowed"
                             >
                               <span className="text-lg leading-none">−</span>
@@ -131,7 +132,7 @@ export default function Cart() {
                             <button
                               type="button"
                               disabled={isUpdating}
-                              onClick={() => handleQuantityChange(increaseItem, item.id)}
+                              onClick={() => handleQuantityChange(increaseItem, item.variantId)}
                               className="flex h-full w-8 items-center justify-center rounded text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-30 disabled:cursor-not-allowed"
                             >
                               <span className="text-lg leading-none">+</span>
@@ -141,7 +142,7 @@ export default function Cart() {
                             <button
                               type="button"
                               disabled={isUpdating}
-                              onClick={() => handleQuantityChange(removeFromCart, item.id)}
+                              onClick={() => handleQuantityChange(removeFromCart, item.variantId)}
                               className="-m-2 inline-flex p-2 text-gray-400 hover:text-red-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               aria-label="Remove item"
                             >

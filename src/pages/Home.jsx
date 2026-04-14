@@ -28,7 +28,7 @@ export default function Home() {
     setIsPageLoading(true);
     const { success, data, message: _message } = await getAllProducts({
       search: searchQuery,
-      categoryId: "",
+      categoryId: filters.category,
       isActive: "true",
       minPrice: filters.minPrice,
       maxPrice: filters.maxPrice,

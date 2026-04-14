@@ -81,11 +81,9 @@ export default function ProductDetail() {
 
     const productVariant = {
       variantId: selectedVariant.id,
-      nameEn: selectedVariant.nameEn,
-      nameAr: selectedVariant.nameAr,
       quantity,
-      price: selectedVariant.price,
       image: activeImage,
+      slug
     };
 
     const { success, message } = await addToCart(productVariant);
