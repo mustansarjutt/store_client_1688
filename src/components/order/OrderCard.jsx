@@ -1,23 +1,52 @@
-import { Calendar, ShoppingBag, ChevronRight } from "lucide-react";
+import { Calendar, ShoppingBag, ChevronRight, Copy, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
-export default function OrderCard({ order, formatDateLocale, isArabic, getStatusStyles, getItemName }) {
+export default function OrderCard({
+  order,
+  formatDateLocale,
+  isArabic,
+  getStatusStyles,
+  getItemName,
+}) {
   const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+
+  const copyOrderNumber = async () => {
+    await navigator.clipboard.writeText(order.orderNumber);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   return (
     <div className="group flex flex-col p-5 border border-gray-200 rounded-xl hover:border-orange-300 hover:shadow-md transition-all duration-200">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4 border-b border-gray-100 pb-4">
         <div>
-          <h3 className="text-lg font-bold text-gray-900 mb-1">
-            {order.orderNumber}
-          </h3>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
+          <div className="flex items-center gap-2">
+            <h3 className="text-lg font-bold text-gray-900">
+              {order.orderNumber}
+            </h3>
+            <button
+              onClick={copyOrderNumber}
+              className="text-gray-400 hover:text-orange-600 transition"
+              title={t("order.copyOrderNumber")}
+            >
+              {copied ? (
+                <Check className="w-4 h-4 text-green-600" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )}
+            </button>
+          </div>
+          <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
             <Calendar className="w-4 h-4" />
             <span>{formatDateLocale(order.createdAt)}</span>
           </div>
         </div>
         <span
-          className={`px-3 py-1 text-xs font-bold rounded-full border uppercase tracking-wider whitespace-nowrap self-start ${getStatusStyles(order.status)}`}
+          className={`px-3 py-1 text-xs font-bold rounded-full border uppercase tracking-wider whitespace-nowrap self-start ${getStatusStyles(
+            order.status,
+          )}`}
         >
           {t(`order.${order.status}`, order.status.replace("_", " "))}
         </span>

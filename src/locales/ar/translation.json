@@ -311,7 +311,7 @@
   "addComplaint": {
     "modalTitle": "إضافة شكوى",
     "close": "إغلاق",
-    "orderIdLabel": "رقم الطلب",
+    "orderNumberLabel": "رقم الطلب",
     "optional": "اختياري",
     "orderIdPlaceholder": "أدخل رقم الطلب",
     "titleLabel": "العنوان",

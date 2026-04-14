@@ -40,16 +40,16 @@ export default function AddComplaintForm({
       <form onSubmit={handleSubmit} className="p-6 space-y-5">
         <div>
           <label
-            htmlFor="orderId"
+            htmlFor="orderNumber"
             className="block text-sm font-medium text-gray-700"
           >
-            {t("addComplaint.orderIdLabel")}{" "}
+            {t("addComplaint.orderNumberLabel")}{" "}
             <span className="text-red-500">*</span>
           </label>
           <input
             type="text"
-            id="orderId"
-            name="orderId"
+            id="orderNumber"
+            name="orderNumber"
             required
             value={formData.orderId}
             onChange={handleChange}

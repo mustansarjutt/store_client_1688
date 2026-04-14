@@ -311,9 +311,9 @@
   "addComplaint": {
     "modalTitle": "Add Complaint",
     "close": "Close",
-    "orderIdLabel": "Order ID",
+    "orderNumberLabel": "Order Number",
     "optional": "Optional",
-    "orderIdPlaceholder": "Enter order ID",
+    "orderIdPlaceholder": "Enter order number",
     "titleLabel": "Title",
     "titlePlaceholder": "Enter complaint title",
     "emailLabel": "Email",

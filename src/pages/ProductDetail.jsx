@@ -7,6 +7,7 @@ import { getProduct } from "../api/product/getProduct";
 import { toast } from "react-hot-toast";
 import { Heart, Loader2 } from "lucide-react";
 import { addToCart } from "../api/cart/addToCart";
+import { useSelector } from "react-redux";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -22,6 +23,8 @@ export default function ProductDetail() {
   const [selectedVariant, setSelectedVariant] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(null);
+
+  const isAuthenticated = useSelector(state => state.auth.isAuthenticated);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -74,6 +77,9 @@ export default function ProductDetail() {
   };
 
   const handleAddToCart = async (isRedirecting = false) => {
+    if (!isAuthenticated) {
+      navigate("/sign-in")
+    }
     if (!selectedVariant) return;
 
     const actionSetter = isRedirecting ? setIsOrderingNow : setIsAddingToCart;

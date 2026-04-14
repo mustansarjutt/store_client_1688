@@ -8,7 +8,7 @@ export default function AddComplaintModal({
   isSaving,
 }) {
   const defaultFormState = {
-    orderId: "",
+    orderNumber: "",
     title: "",
     email: "",
     complaintDetail: "",
