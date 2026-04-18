@@ -78,6 +78,7 @@ export default function ProductDetail() {
 
   const handleAddToCart = async (isRedirecting = false) => {
     if (!isAuthenticated) {
+      // yet to handle
       navigate("/sign-in")
     }
     if (!selectedVariant) return;

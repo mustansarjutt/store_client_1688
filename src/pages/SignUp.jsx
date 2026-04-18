@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { User, Mail, Lock, Loader2 } from "lucide-react";
+import { User, Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
 import CheckIcon from "../components/sign-up/CheckIcon";
 import { toast } from "react-hot-toast";
 import { signUpApi } from "../api/auth/signUp";
@@ -22,6 +22,7 @@ export default function SignUp() {
   });
 
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const validations = {
     length: formData.password.length >= 6,
@@ -170,12 +171,25 @@ export default function SignUp() {
                 <input
                   id="password"
                   name="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="appearance-none block w-full px-3 py-2 ps-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
+                  className="appearance-none block w-full px-3 py-2 ps-10 pe-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
                 />
+                <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-gray-400 hover:text-gray-500 focus:outline-none"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-5 w-5" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-5 w-5" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
               <div className="mt-3 bg-gray-50 p-3 rounded-md text-xs border border-gray-100">
                 <p className="font-semibold text-gray-700 mb-2">
@@ -235,12 +249,12 @@ export default function SignUp() {
                       : "border-gray-300"
                   }`}
                 />
-                {formData.confirmPassword.length > 0 && !validations.match && (
-                  <p className="mt-1 text-xs text-red-500">
-                    {t("signup.passwordMismatch")}
-                  </p>
-                )}
               </div>
+              {formData.confirmPassword.length > 0 && !validations.match && (
+                <p className="mt-1 text-xs text-red-500">
+                  {t("signup.passwordMismatch")}
+                </p>
+              )}
             </div>
             <div>
               <button

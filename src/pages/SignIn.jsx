@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Mail, Lock, Loader2 } from "lucide-react";
+import { Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
 import { signIn } from "../api/auth/signIn";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -20,6 +20,7 @@ export default function SignIn() {
   });
 
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -38,9 +39,7 @@ export default function SignIn() {
 
     if (success) {
       toast.success(message);
-      dispatch(
-        setCredential(data?.user),
-      );
+      dispatch(setCredential(data?.user));
       navigate("/");
     } else {
       toast.error(message);
@@ -107,13 +106,26 @@ export default function SignIn() {
                 <input
                   id="password"
                   name="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
                   required
                   value={credentials.password}
                   onChange={handleChange}
-                  className="appearance-none block w-full px-3 py-2 ps-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
+                  className="appearance-none block w-full px-3 py-2 ps-10 pe-10 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
                 />
+                <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-gray-400 hover:text-gray-500 focus:outline-none"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-5 w-5" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-5 w-5" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
             <div className="flex items-center justify-between">
@@ -132,12 +144,12 @@ export default function SignIn() {
                 </label>
               </div>
               <div className="text-sm">
-                <a
-                  href="/forgot-password"
+                <Link
+                  to="/forgot-password"
                   className="font-medium text-orange-600 hover:text-orange-500 transition-colors"
                 >
                   {t("signin.forgotPassword")}
-                </a>
+                </Link>
               </div>
             </div>
             <div>
