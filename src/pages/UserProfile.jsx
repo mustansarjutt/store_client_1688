@@ -31,7 +31,7 @@ export default function UserProfile() {
     if (success) {
       toast.success(message);
       dispatch(logout());
-      navigate("/sign-in");
+      navigate("/sign-in", { replace: true });
     } else {
       toast.error(message);
     }

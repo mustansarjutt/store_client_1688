@@ -56,13 +56,12 @@ export default function SignUp() {
     setIsLoading(false);
 
     if (success) {
-      // toast.success(message);
+      toast.success(message);
       dispatch(setEmail(data.email));
-      navigate("/otp-verification");
+      navigate("/otp-verification", { replace: true });
     } else {
       toast.error(message);
     }
-    console.log(responseData);
   };
 
   return (
@@ -78,6 +77,7 @@ export default function SignUp() {
           {t("signup.alreadyHaveAccount")}{" "}
           <Link
             to="/sign-in"
+            replace
             className="font-medium text-orange-600 hover:text-orange-500 transition-colors"
           >
             {t("signup.signInHere")}

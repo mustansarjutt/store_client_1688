@@ -40,7 +40,7 @@ export default function SignIn() {
     if (success) {
       toast.success(message);
       dispatch(setCredential(data?.user));
-      navigate("/");
+      navigate("/", { replace: true });
     } else {
       toast.error(message);
     }
@@ -59,6 +59,7 @@ export default function SignIn() {
           {t("signin.or")}{" "}
           <Link
             to="/sign-up"
+            replace
             className="font-medium text-orange-600 hover:text-orange-500 transition-colors"
           >
             {t("signin.createAccount")}
