@@ -32,7 +32,7 @@ export default function ForgotPassword() {
       toast.success(message);
       dispatch(setTempEmail(email));
       setEmail("");
-      navigate("/reset-password");
+      navigate("/reset-password", { replace: true });
     } else {
       toast.error(message);
     }
@@ -102,6 +102,7 @@ export default function ForgotPassword() {
         <div className="mt-6 text-center">
           <Link
             to="/sign-in"
+            replace
             className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
           >
             {isArabic ? (
