@@ -1,4 +1,4 @@
-export const server = "http://localhost:3000";
+export const server = "https://api.mustansar.me";
 
 export const toastOptions = {
   duration: 3000,
