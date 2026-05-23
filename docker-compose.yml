@@ -1,0 +1,10 @@
+services:
+  admin_pannel:
+    container_name: store-dot-me
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: store-dot-me
+    ports:
+      - "127.0.0.1:8085:80"
+    restart: unless-stopped

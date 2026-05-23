@@ -79,7 +79,7 @@ export default function Header() {
               to="/"
               className="text-2xl sm:text-3xl font-extrabold tracking-tight whitespace-nowrap hover:text-orange-100 transition-colors drop-shadow-sm"
             >
-              LOGO
+              ShopDotMe
             </Link>
           </div>
           <div className="hidden md:block flex-1 max-w-2xl relative group">
